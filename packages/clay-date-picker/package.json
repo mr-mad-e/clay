@@ -40,7 +40,7 @@
 		"buildTypes": "cross-env NODE_ENV=production tsc --project ./tsconfig.declarations.json",
 		"test": "jest --config ../../jest.config.js"
 	},
-	"version": "3.167.0",
+	"version": "3.167.1",
 	"module": "lib/esm/index.js",
 	"exports": {
 		".": {

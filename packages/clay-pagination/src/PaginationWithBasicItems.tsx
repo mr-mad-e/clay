@@ -156,7 +156,7 @@ export const ClayPaginationWithBasicItems = React.forwardRef(
 				<Pagination.Item
 					aria-label={ariaLabels.first}
 					as={internalActive === 1 ? 'div' : undefined}
-					data-testid="prevArrow"
+					data-testid="firstArrow"
 					disabled={internalActive === 1}
 					href={previousHref}
 					onClick={() => setActive(1)}
@@ -219,7 +219,7 @@ export const ClayPaginationWithBasicItems = React.forwardRef(
 						<Pagination.Item
 							active={page === internalActive}
 							aria-label={sub(ariaLabels.link, [page as number])}
-							disabled={disabledPages.includes(page as number)}
+							disabled={disabledPages.includes(page as number) || page === internalActive}
 							href={
 								hrefConstructor &&
 								hrefConstructor(page as number)
@@ -255,7 +255,7 @@ export const ClayPaginationWithBasicItems = React.forwardRef(
 				<Pagination.Item
 					aria-label={ariaLabels.last}
 					as={internalActive === totalPages ? 'div' : undefined}
-					data-testid="nextArrow"
+					data-testid="lastArrow"
 					disabled={internalActive === totalPages}
 					href={nextHref}
 					onClick={() => setActive(totalPages)}

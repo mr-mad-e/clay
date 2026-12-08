@@ -227,6 +227,17 @@ describe('Interactions', () => {
 		expect(input.value).toBe('var(--red)');
 	});
 
+	it('accept value with colors using light-dark()', () => {
+		const {getByLabelText} = render(<ClayColorPickerWithState />);
+
+		const input = getByLabelText(/Color selection is/) as HTMLInputElement;
+
+		fireEvent.change(input, {target: {value: 'light-dark(#fff, #000)'}});
+		fireEvent.blur(input);
+
+		expect(input.value).toBe('light-dark(#fff, #000)');
+	});
+
 	it('opens color picker drop down when clicked', () => {
 		const {container} = render(
 			<ClayColorPicker
@@ -342,8 +353,81 @@ describe('Interactions', () => {
 
 			fireEvent(gradientMap, mouseMove);
 
-			expect(handleColorsChange).toBeCalledTimes(2);
+			expect(handleColorsChange).toHaveBeenCalledTimes(2);
 			expect(handleColorsChange.mock.calls[0][0][0]).toBe('5BB0A5');
+		});
+
+		it('describes the gradient map handle as a slider', () => {
+			const handle = document.querySelector(
+				'.clay-color-map-pointer'
+			) as HTMLElement;
+
+			expect(handle.getAttribute('role')).toBe('slider');
+			expect(handle.getAttribute('aria-label')).toBe(
+				'Saturation and brightness'
+			);
+			expect(handle.getAttribute('aria-valuemin')).toBe('0');
+			expect(handle.getAttribute('aria-valuemax')).toBe('100');
+			expect(handle.getAttribute('aria-valuenow')).toBe('0');
+			expect(handle.getAttribute('aria-valuetext')).toBe(
+				'Saturation 0%, brightness 100%'
+			);
+		});
+
+		it('changes the color from the gradient map with the arrow keys', () => {
+			const handle = document.querySelector(
+				'.clay-color-map-pointer'
+			) as HTMLElement;
+
+			fireEvent.keyDown(handle, {key: 'ArrowRight'});
+
+			expect(handleColorsChange).toHaveBeenCalledTimes(1);
+			expect(handleColorsChange.mock.calls[0][0]).toContain('FFFCFC');
+		});
+
+		it('moves ten steps at a time with shift', () => {
+			const handle = document.querySelector(
+				'.clay-color-map-pointer'
+			) as HTMLElement;
+
+			fireEvent.keyDown(handle, {key: 'ArrowRight', shiftKey: true});
+
+			expect(handleColorsChange).toHaveBeenCalledTimes(1);
+			expect(handleColorsChange.mock.calls[0][0]).toContain('FFE6E6');
+		});
+
+		it('takes a saturation of one percent as one percent', () => {
+			const handle = document.querySelector(
+				'.clay-color-map-pointer'
+			) as HTMLElement;
+
+			// A fraction of 1 would be read as the whole of it, which is
+			// what the Editor's conversion prevents.
+
+			fireEvent.keyDown(handle, {key: 'ArrowRight'});
+
+			expect(handleColorsChange.mock.calls[0][0]).not.toContain('FF0000');
+		});
+
+		it('reaches the extremes with Home and End', () => {
+			const handle = document.querySelector(
+				'.clay-color-map-pointer'
+			) as HTMLElement;
+
+			fireEvent.keyDown(handle, {key: 'End'});
+
+			expect(handleColorsChange).toHaveBeenCalledTimes(1);
+			expect(handleColorsChange.mock.calls[0][0]).toContain('FF0000');
+		});
+
+		it('leaves keys it does not answer to alone', () => {
+			const handle = document.querySelector(
+				'.clay-color-map-pointer'
+			) as HTMLElement;
+
+			fireEvent.keyDown(handle, {key: 'a'});
+
+			expect(handleColorsChange).not.toHaveBeenCalled();
 		});
 
 		it('changes the color by changing the hue', () => {
@@ -354,7 +438,7 @@ describe('Interactions', () => {
 
 			fireEvent.change(hueSlider as HTMLElement, {target: {value: 10}});
 
-			expect(handleColorsChange).toBeCalledTimes(1);
+			expect(handleColorsChange).toHaveBeenCalledTimes(1);
 		});
 
 		it('changes the transparancy by changing the alpha', () => {
@@ -367,7 +451,7 @@ describe('Interactions', () => {
 				target: {value: 0.5},
 			});
 
-			expect(handleColorsChange).toBeCalledTimes(1);
+			expect(handleColorsChange).toHaveBeenCalledTimes(1);
 		});
 
 		it('changes the color by changing the RGB', () => {
@@ -376,13 +460,13 @@ describe('Interactions', () => {
 			const gInput = editorGetByTestId('gInput');
 
 			fireEvent.change(rInput, {target: {value: '200'}});
-			expect(handleColorsChange).toBeCalledTimes(1);
+			expect(handleColorsChange).toHaveBeenCalledTimes(1);
 
 			fireEvent.change(gInput, {target: {value: '200'}});
-			expect(handleColorsChange).toBeCalledTimes(2);
+			expect(handleColorsChange).toHaveBeenCalledTimes(2);
 
 			fireEvent.change(bInput, {target: {value: '200'}});
-			expect(handleColorsChange).toBeCalledTimes(3);
+			expect(handleColorsChange).toHaveBeenCalledTimes(3);
 		});
 
 		it('changes the color by changing the input', () => {
@@ -390,7 +474,7 @@ describe('Interactions', () => {
 
 			fireEvent.change(hexInput, {target: {value: 'DDDDDD'}});
 
-			expect(handleColorsChange).toBeCalledTimes(1);
+			expect(handleColorsChange).toHaveBeenCalledTimes(1);
 		});
 
 		it('ability to change color of clicked splotch', () => {
@@ -404,7 +488,7 @@ describe('Interactions', () => {
 
 			fireEvent.change(hexInput, {target: {value: 'DDDDDD'}});
 
-			expect(handleColorsChange).toBeCalledTimes(1);
+			expect(handleColorsChange).toHaveBeenCalledTimes(1);
 
 			expect(document.body).toMatchSnapshot();
 		});
@@ -417,7 +501,7 @@ describe('Interactions', () => {
 
 			fireEvent.change(hueSlider as HTMLElement, {target: {value: 1}});
 
-			expect(handleColorsChange).toBeCalledTimes(1);
+			expect(handleColorsChange).toHaveBeenCalledTimes(1);
 		});
 
 		it('pressing left arrow key descrease hue value', async () => {
@@ -432,7 +516,7 @@ describe('Interactions', () => {
 
 			fireEvent.change(hueSlider as HTMLElement, {target: {value: 1}});
 
-			expect(handleColorsChange).toBeCalledTimes(3);
+			expect(handleColorsChange).toHaveBeenCalledTimes(3);
 		});
 	});
 

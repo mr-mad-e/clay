@@ -126,8 +126,9 @@ $cadmin-sidebar: map-deep-merge(
 			padding-left: $cadmin-sidebar-padding-left,
 			padding-right: 16px,
 			padding-top: $cadmin-sidebar-padding-top,
-			component-title: $cadmin-sidebar-header-component-title,
+
 			component-subtitle: $cadmin-sidebar-header-component-subtitle,
+			component-title: $cadmin-sidebar-header-component-title,
 
 			autofit-row: (
 				margin-left: -4px,
@@ -239,7 +240,7 @@ $cadmin-sidebar-light-navigation-bar: () !default;
 $cadmin-sidebar-light-navigation-bar: map-deep-merge(
 	(
 		background-color: $cadmin-white,
-		border-color: $cadmin-secondary-l2,
+		border-color: $cadmin-c-divider-color,
 
 		navbar-nav: (
 			nav-link: (
@@ -269,7 +270,7 @@ $cadmin-sidebar-light: () !default;
 $cadmin-sidebar-light: map-deep-merge(
 	(
 		background-color: $cadmin-white,
-		border-color: $cadmin-gray-300,
+		border-color: $cadmin-c-divider-color,
 		border-left-width: 0px,
 		box-shadow:
 			unquote('-4px 0 8px -4px hsl(from #{$cadmin-black} h s l / 0.1)'),
@@ -308,8 +309,10 @@ $cadmin-sidebar-light: map-deep-merge(
 			header: (
 				link: (
 					focus: (
-						box-shadow: #{0 0 0 4px $cadmin-white,
-						0 0 0 6px $cadmin-primary-l0},
+						box-shadow:
+							unquote(
+								'0 0 0 4px light-dark(#{$cadmin-white}, #{$cadmin-black}), 0 0 0 6px light-dark(#{$cadmin-primary-l0}, #{$cadmin-primary})'
+							),
 					),
 				),
 			),
@@ -341,6 +344,7 @@ $cadmin-sidebar-dark: map-deep-merge(
 		sidebar-header: (
 			component-title: (
 				color: inherit,
+
 				href: (
 					color: inherit,
 				),
@@ -428,6 +432,7 @@ $cadmin-sidebar-palette: map-deep-merge(
 			sidebar-header: (
 				component-title: (
 					color: inherit,
+
 					href: (
 						color: inherit,
 					),

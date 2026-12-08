@@ -39,8 +39,8 @@ $navigation-bar-base: map-deep-merge(
 			nav-link: (
 				border-radius: clay-enable-rounded($border-radius),
 				border-width: 0,
-				outline: 0,
 				font-size: inherit,
+				outline: 0,
 
 				focus: (
 					box-shadow: $component-focus-box-shadow,
@@ -184,6 +184,7 @@ $navigation-bar-base: map-deep-merge(
 										null
 									),
 							),
+
 							dropdown-item: (
 								padding-bottom:
 									setter(
@@ -288,7 +289,7 @@ $navigation-bar-light: () !default;
 $navigation-bar-light: map-deep-merge(
 	(
 		background-color: $white,
-		border-color: $gray-200,
+		border-color: $c-divider-color,
 
 		navbar-nav: (
 			nav-link: (

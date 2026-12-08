@@ -338,6 +338,10 @@ export const iconsData = [
 		name: 'adjust',
 	},
 	{
+		aliases: ['actions', 'ai', 'autonomous'],
+		name: 'agent',
+	},
+	{
 		aliases: ['texts', 'lines', 'editor'],
 		name: 'align-center',
 	},
@@ -740,6 +744,10 @@ export const iconsData = [
 		name: 'chart-pie',
 	},
 	{
+		aliases: ['agent', 'ai', 'chatbot'],
+		name: 'chat-spark',
+	},
+	{
 		aliases: ['chat', 'bot'],
 		name: 'chatbot',
 	},
@@ -1100,6 +1108,14 @@ export const iconsData = [
 		name: 'flag-full',
 	},
 	{
+		aliases: ['mirror', 'reflection', 'symmetry'],
+		name: 'flip-horizontal',
+	},
+	{
+		aliases: ['mirror', 'symmetry', 'vertically'],
+		name: 'flip-vertical',
+	},
+	{
 		aliases: ['closed', 'locked', 'permissions', 'private'],
 		name: 'folder-lock-line',
 	},
@@ -1358,6 +1374,10 @@ export const iconsData = [
 	{
 		aliases: ['shop', 'store'],
 		name: 'marketplace',
+	},
+	{
+		aliases: ['ai', 'connector', 'plugin', 'server'],
+		name: 'mcp',
 	},
 	{
 		aliases: ['approval', 'ranking', 'reward'],
@@ -1635,6 +1655,10 @@ export const iconsData = [
 		name: 'product-menu',
 	},
 	{
+		aliases: ['goods', 'item', 'unit'],
+		name: 'product',
+	},
+	{
 		aliases: ['catalog', 'inventory', 'packages'],
 		name: 'products',
 	},
@@ -1885,6 +1909,34 @@ export const iconsData = [
 	{
 		aliases: ['margin', 'padding'],
 		name: 'spacer',
+	},
+	{
+		aliases: ['edit', 'layout', 'position'],
+		name: 'spacing-all',
+	},
+	{
+		aliases: ['edit', 'layout', 'position'],
+		name: 'spacing-bottom',
+	},
+	{
+		aliases: ['edit', 'layout', 'position'],
+		name: 'spacing-horizontal',
+	},
+	{
+		aliases: ['edit', 'layout', 'position'],
+		name: 'spacing-left',
+	},
+	{
+		aliases: ['edit', 'layout', 'position'],
+		name: 'spacing-right',
+	},
+	{
+		aliases: ['edit', 'layout', 'position'],
+		name: 'spacing-top',
+	},
+	{
+		aliases: ['edit', 'layout', 'position'],
+		name: 'spacing-vertical',
 	},
 	{
 		aliases: [''],

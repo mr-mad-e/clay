@@ -37,6 +37,19 @@
 	width: auto;
 }
 
+.modal-dialog-centered .modal-dialog,
+.modal-dialog-centered.modal-dialog {
+	align-items: center;
+	display: flex;
+	min-height: calc(100% - #{$cadmin-modal-dialog-margin} * 2);
+
+	&::before {
+		content: '';
+		display: block;
+		height: calc(100vh - #{$cadmin-modal-dialog-margin} * 2);
+	}
+}
+
 // When fading in the modal, animate it to slide down
 
 .modal.fade,
@@ -73,21 +86,21 @@
 	}
 
 	.modal-dialog-scrollable {
-		max-height: calc(100% - #{$cadmin-modal-dialog-margin-y-sm-up * 2});
+		max-height: calc(100% - #{$cadmin-modal-dialog-margin-y-sm-up} * 2);
 
 		.modal-content {
 			max-height: calc(
-				100vh - #{$cadmin-modal-dialog-margin-y-sm-up * 2}
+				100vh - #{$cadmin-modal-dialog-margin-y-sm-up} * 2
 			);
 		}
 	}
 
 	.modal-dialog-centered .modal-dialog,
 	.modal-dialog-centered.modal-dialog {
-		min-height: calc(100% - #{$cadmin-modal-dialog-margin-y-sm-up * 2});
+		min-height: calc(100% - #{$cadmin-modal-dialog-margin-y-sm-up} * 2);
 
 		&::before {
-			height: calc(100vh - #{$cadmin-modal-dialog-margin-y-sm-up * 2});
+			height: calc(100vh - #{$cadmin-modal-dialog-margin-y-sm-up} * 2);
 		}
 	}
 
@@ -113,19 +126,6 @@
 	}
 }
 
-.modal-dialog-centered .modal-dialog,
-.modal-dialog-centered.modal-dialog {
-	align-items: center;
-	display: flex;
-	min-height: calc(100% - #{$cadmin-modal-dialog-margin * 2});
-
-	&::before {
-		content: '';
-		display: block;
-		height: calc(100vh - #{$cadmin-modal-dialog-margin * 2});
-	}
-}
-
 .modal-backdrop,
 &.modal-backdrop {
 	@include clay-map-to-css($cadmin-modal-backdrop);
@@ -144,11 +144,18 @@
 
 	$_modal-header: map-remove($_modal-header, breakpoint-down, mobile);
 
-	@include clay-map-to-css($_modal-header);
-
-	@include clay-scale-component(null, $_breakpoint-down) {
-		@include clay-css(map-get($_modal-header, mobile));
+	@if ($_breakpoint-down) {
+		$_modal-header: map-deep-merge(
+			$_modal-header,
+			(
+				media-breakpoint-down: (
+					$_breakpoint-down: $_mobile,
+				),
+			)
+		);
 	}
+
+	@include clay-map-to-css($_modal-header);
 }
 
 .modal-body,

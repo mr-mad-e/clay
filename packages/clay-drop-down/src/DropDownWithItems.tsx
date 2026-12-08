@@ -28,6 +28,11 @@ export type Props = {
 	active?: boolean;
 
 	/**
+	 * Flag to render the menu with the AI variant styling.
+	 */
+	ai?: boolean;
+
+	/**
 	 * Flag to align the DropDown menu within the viewport.
 	 */
 	alignmentByViewport?: boolean;
@@ -63,6 +68,12 @@ export type Props = {
 	 * footer from the DropDown.
 	 */
 	footerContent?: React.ReactElement;
+
+	/**
+	 * Add an action button or any other element you want to be fixed position to the
+	 * header from the DropDown.
+	 */
+	headerContent?: React.ReactElement;
 
 	/**
 	 * Add informational text at the top of DropDown.
@@ -194,6 +205,7 @@ export function ClayDropDownWithItems({
 	containerElement,
 	defaultActive = false,
 	footerContent,
+	headerContent,
 	helpText,
 	items,
 	menuElementAttrs,
@@ -321,6 +333,12 @@ export function ClayDropDownWithItems({
 							spritemap={spritemap}
 							value={searchValue}
 						/>
+					)}
+
+					{headerContent && (
+						<div className="dropdown-section" role="presentation">
+							{headerContent}
+						</div>
 					)}
 
 					<Wrap>

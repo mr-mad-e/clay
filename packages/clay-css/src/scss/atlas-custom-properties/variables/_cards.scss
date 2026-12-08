@@ -221,17 +221,6 @@ $card: map-deep-merge(
 			margin-right: 0,
 		),
 
-		hover: (
-			border-color: $primary-l1,
-			box-shadow: clay-enable-shadows($card-hover-box-shadow),
-			outline-color: $primary-l1,
-		),
-
-		active: (
-			border-color: $primary,
-			outline-color: $primary,
-		),
-
 		disabled: (
 			cursor: $disabled-cursor,
 			opacity: $component-disabled-opacity,
@@ -402,14 +391,14 @@ $card-footer: map-deep-merge(
 
 // .rounded-*
 
-$card-rounded-inner-border-radius: calc(
-	#{$rounded-border-radius} - #{$card-border-width}
-) !default;
 $card-rounded-0-inner-border-radius: calc(
 	#{$rounded-0-border-radius} - #{$card-border-width}
 ) !default;
 $card-rounded-circle-inner-border-radius: calc(
 	#{$rounded-circle-border-radius} - #{$card-border-width}
+) !default;
+$card-rounded-inner-border-radius: calc(
+	#{$rounded-border-radius} - #{$card-border-width}
 ) !default;
 
 $checkbox-left-card-padding: var(--checkbox-left-card-padding, 50px) !default;
@@ -456,8 +445,8 @@ $form-check-card: map-deep-merge(
 			transform: none,
 
 			card: (
-				box-shadow: none,
 				border-color: $card-border-color,
+				box-shadow: none,
 				outline-color: transparent,
 			),
 		),
@@ -788,6 +777,9 @@ $card-interactive: map-deep-merge(
 
 		hover: (
 			background-color: $gray-100,
+			border-color: $primary-l1,
+			box-shadow: clay-enable-shadows($card-hover-box-shadow),
+			outline-color: $primary-l1,
 			text-decoration: none,
 		),
 
@@ -802,6 +794,8 @@ $card-interactive: map-deep-merge(
 
 		active: (
 			background-color: $gray-200,
+			border-color: $primary,
+			outline-color: $primary,
 		),
 
 		after-highlight: c-unset,
@@ -813,9 +807,7 @@ $card-interactive: map-deep-merge(
 
 // Card Interactive Primary
 
-$card-interactive-primary-hover-box-shadow: unquote(
-	'#{$card-hover-box-shadow}, 0px -2.5rem 0px -2.25rem #{$primary} inset'
-) !default;
+$card-interactive-primary-hover-box-shadow: null !default;
 
 $card-interactive-primary-after-highlight: () !default;
 $card-interactive-primary-after-highlight: map-deep-merge(
@@ -849,6 +841,7 @@ $card-interactive-primary: map-deep-merge(
 		active: (
 			box-shadow: $card-interactive-primary-hover-box-shadow,
 		),
+
 		after-highlight: c-unset,
 	),
 	$card-interactive-primary
@@ -890,18 +883,6 @@ $card-type-asset: () !default;
 $card-type-asset: map-deep-merge(
 	(
 		transition: $card-transition,
-
-		hover: (
-			transform: translateY(-0.25rem),
-			after: (
-				bottom: -0.25rem,
-				content: '',
-				height: 0.25rem,
-				left: 0,
-				position: absolute,
-				right: 0,
-			),
-		),
 
 		aspect-ratio: (
 			background-color: $gray-100,
@@ -1269,7 +1250,6 @@ $template-card-horizontal-card-row: map-deep-merge(
 $template-card-horizontal-card-title: () !default;
 $template-card-horizontal-card-title: map-deep-merge(
 	(
-		color: inherit,
 		margin-bottom: 0,
 	),
 	$template-card-horizontal-card-title
@@ -1291,4 +1271,59 @@ $template-card-horizontal: map-deep-merge(
 		card-title: $template-card-horizontal-card-title,
 	),
 	$template-card-horizontal
+);
+
+// Navigation Card
+
+$navigation-card: () !default;
+$navigation-card: map-deep-merge(
+	(
+		hover: (
+			transform: translateY(-0.25rem),
+			after: (
+				bottom: -0.25rem,
+				content: '',
+				height: 0.25rem,
+				left: 0,
+				position: absolute,
+				right: 0,
+			),
+		),
+
+		card-title: (
+			font-size: 1rem,
+		),
+
+		aspect-ratio-item: (
+			color: $primary-l0,
+			font-size: 2rem,
+			left: auto,
+			line-height: 1,
+			right: 1rem,
+			top: 1rem,
+		),
+	),
+	$navigation-card
+);
+
+$navigation-card-horizontal: () !default;
+$navigation-card-horizontal: map-deep-merge(
+	(
+		card-body: (
+			padding: 0.4375rem,
+		),
+
+		card-title: (
+			font-size: 1rem,
+		),
+
+		sticker: (
+			color: $primary-l0,
+			font-size: 1.25rem,
+			height: 2.5rem,
+			margin-right: 0.5rem,
+			width: 2.5rem,
+		),
+	),
+	$navigation-card-horizontal
 );

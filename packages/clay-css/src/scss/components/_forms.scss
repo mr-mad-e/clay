@@ -335,10 +335,10 @@ textarea.form-control-plaintext,
 	padding: 0;
 
 	&:focus {
-		box-shadow: none;
+		@include box-shadow(none);
 
 		&::-webkit-slider-thumb {
-			box-shadow: $input-focus-box-shadow;
+			@include box-shadow($input-focus-box-shadow);
 		}
 	}
 
@@ -500,7 +500,8 @@ textarea.form-control-lg,
 	}
 }
 
-.form-control-select.form-control-sm {
+.form-control-select.form-control-sm,
+select.form-control-sm {
 	@extend %clay-select-form-control-sm !optional;
 }
 

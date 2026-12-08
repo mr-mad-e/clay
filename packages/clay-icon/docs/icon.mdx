@@ -1,7 +1,7 @@
 ---
 title: 'Icon'
 description: 'Icons are a visual representation of an idea and/or action.'
-lexiconDefinition: 'https://liferay.design/lexicon/core-components/icons/'
+lexiconDefinition: 'https://design.liferay.com/lexicon/core-components/icons/'
 packageNpm: '@clayui/icon'
 packageUse: "import Icon from '@clayui/icon';"
 packageTypes: ['clay-icon/src/index.tsx']
@@ -45,4 +45,12 @@ Add `import { ClayIconSpriteContext } from "@clayui/icon"` use the context as a 
 <ClayIconSpriteContext.Provider value="/icons.svg">
 	<ClayIcon symbol="add-cell" />
 </ClayIconSpriteContext.Provider>
+```
+
+Icons rendered with `illustration` read their spritemap from `ClayIconIllustrationSpriteContext` instead, so glyphs and illustrations like `empty_states.svg` can each have their own default.
+
+```jsx
+<ClayIconIllustrationSpriteContext.Provider value="/empty_states.svg">
+	<ClayIcon illustration symbol="empty-state" />
+</ClayIconIllustrationSpriteContext.Provider>
 ```

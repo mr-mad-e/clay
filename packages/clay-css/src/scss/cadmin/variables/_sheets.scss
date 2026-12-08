@@ -52,24 +52,24 @@ $cadmin-sheet-footer-margin-top-mobile: 16px !default; // 16px
 $cadmin-sheet-footer-btn-block-sm-down: () !default;
 $cadmin-sheet-footer-btn-block-sm-down: map-deep-merge(
 	(
-		breakpoint-down: sm,
-
-		mobile: (
-			display: block,
-
-			btn: (
+		media-breakpoint-down: (
+			sm: (
 				display: block,
-				margin-bottom: 16px,
-				width: 100%,
-			),
 
-			btn-group: (
-				display: block,
-			),
+				btn: (
+					display: block,
+					margin-bottom: 16px,
+					width: 100%,
+				),
 
-			btn-group-item: (
-				display: block,
-				margin-right: 0px,
+				btn-group: (
+					display: block,
+				),
+
+				btn-group-item: (
+					display: block,
+					margin-right: 0px,
+				),
 			),
 		),
 	),
@@ -139,8 +139,10 @@ $cadmin-sheet-subtitle-link: map-deep-merge(
 		),
 
 		focus: (
-			box-shadow: #{0 0 0 4px $cadmin-white,
-			0 0 0 6px $cadmin-primary-l0},
+			box-shadow:
+				unquote(
+					'0 0 0 4px light-dark(#{$cadmin-white}, #{$cadmin-black}), 0 0 0 6px light-dark(#{$cadmin-primary-l0}, #{$cadmin-primary})'
+				),
 			outline: 0,
 		),
 	),
